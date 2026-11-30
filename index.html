@@ -817,7 +817,7 @@
       <div class="eyebrow" data-key="ex_eyebrow">Примеры</div>
       <h2 data-key="ex_h2">Оцените ботов в роли помощников — напишите им в чат</h2>
     </div>
-    <p class="trial-note" data-key="ex_trial" data-html="1"><b>Акция ноября: две недели полного доступа в подарок.</b> До 30 ноября настроим любого из этих ботов под ваши услуги, цены и часы работы в Telegram. Мест в акции — 10. Понравится — продолжаем по тарифу, нет — просто отключаем, без обязательств. Чтобы занять место, напишите <a href="https://t.me/Fattrail" target="_blank" rel="noopener">@Fattrail</a>.</p>
+    <p class="trial-note" data-key="ex_trial" data-html="1"><b>Акция декабря: две недели полного доступа в подарок.</b> До 31 декабря настроим любого из этих ботов под ваши услуги, цены и часы работы в Telegram. Мест в этом месяце — 10. Понравится — продолжаем по тарифу, нет — просто отключаем, без обязательств. Чтобы занять место, напишите <a href="https://t.me/Fattrail" target="_blank" rel="noopener">@Fattrail</a>.</p>
     <div class="examples">
       <div class="ex-card">
         <div class="tag" data-key="ex1_tag">Стоматология</div>
@@ -1053,9 +1053,9 @@
     ex_h2: { ru: "Оцените ботов в роли помощников — напишите им в чат", uz: "Botlarni yordamchi sifatida baholang — ularga chatda yozing", en: "See the bots at work as assistants — message them in chat" },
     ex_try_tg: { ru: "Написать в Telegram", uz: "Telegram'da yozish", en: "Message on Telegram" },
     ex_trial: {
-      ru: "<b>Акция ноября: две недели полного доступа в подарок.</b> До 30 ноября настроим любого из этих ботов под ваши услуги, цены и часы работы в Telegram. Мест в акции — 10. Понравится — продолжаем по тарифу, нет — просто отключаем, без обязательств. Чтобы занять место, напишите <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>.",
-      uz: "<b>Noyabr aksiyasi: ikki hafta to'liq foydalanish sovg'a.</b> 30-noyabrgacha ushbu botlardan istalganini xizmatlaringiz, narxlaringiz va ish vaqtingizga moslab Telegram'da sozlab beramiz. Aksiyada 10 ta o'rin bor. Yoqsa — tarif bo'yicha davom etamiz, yoqmasa — shunchaki o'chiramiz, hech qanday majburiyatsiz. O'rin band qilish uchun yozing: <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>.",
-      en: "<b>November offer: two weeks of full access, free.</b> Until November 30 we'll set up any of these bots on Telegram with your services, prices and hours. The offer has 10 places. If you like it, we continue on a plan; if not, we simply switch it off, no strings attached. To claim a place, message <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>."
+      ru: "<b>Акция {M}: две недели полного доступа в подарок.</b> До {D} {M} настроим любого из этих ботов под ваши услуги, цены и часы работы в Telegram. Мест в этом месяце — 10. Понравится — продолжаем по тарифу, нет — просто отключаем, без обязательств. Чтобы занять место, напишите <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>.",
+      uz: "<b>{MC} aksiyasi: ikki hafta to'liq foydalanish sovg'a.</b> {D}-{M}gacha ushbu botlardan istalganini xizmatlaringiz, narxlaringiz va ish vaqtingizga moslab Telegram'da sozlab beramiz. Bu oy aksiyada 10 ta o'rin bor. Yoqsa — tarif bo'yicha davom etamiz, yoqmasa — shunchaki o'chiramiz, hech qanday majburiyatsiz. O'rin band qilish uchun yozing: <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>.",
+      en: "<b>{M} offer: two weeks of full access, free.</b> Until {M} {D} we'll set up any of these bots on Telegram with your services, prices and hours. There are 10 places this month. If you like it, we continue on a plan; if not, we simply switch it off, no strings attached. To claim a place, message <a href='https://t.me/Fattrail' target='_blank' rel='noopener'>@Fattrail</a>."
     },
     ex5_tag: { ru: "Для риэлторов", uz: "Rieltorlar uchun", en: "For realtors" },
     ex5_h3: { ru: "Makon Radar — объявления от собственников", uz: "Makon Radar — egalaridan e'lonlar", en: "Makon Radar — listings from owners" },
@@ -1178,6 +1178,20 @@
 
   var currentLang = 'ru';
 
+  // Акция всегда на текущий месяц: {M} — месяц, {MC} — месяц с большой буквы, {D} — последний день.
+  var PROMO_MONTHS = {
+    ru: ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+    uz: ['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'],
+    en: ['January','February','March','April','May','June','July','August','September','October','November','December']
+  };
+  function promoFill(text, lang){
+    var now = new Date(), m = now.getMonth();
+    var last = new Date(now.getFullYear(), m + 1, 0).getDate();
+    var name = (PROMO_MONTHS[lang] || PROMO_MONTHS.ru)[m];
+    return text.split('{MC}').join(name.charAt(0).toUpperCase() + name.slice(1))
+               .split('{M}').join(name).split('{D}').join(String(last));
+  }
+
   function applyLang(lang){
     currentLang = lang;
     document.documentElement.lang = (lang === 'uz') ? 'uz' : (lang === 'en') ? 'en' : 'ru';
@@ -1185,6 +1199,7 @@
       var entry = dict[el.getAttribute('data-key')];
       if(!entry) return;
       var value = entry[lang] || entry.ru;
+      if(el.getAttribute('data-key') === 'ex_trial') value = promoFill(value, lang);
       if(el.hasAttribute('data-attr')){
         el.setAttribute(el.getAttribute('data-attr'), value);
       } else if(el.hasAttribute('data-html')){
@@ -1204,6 +1219,7 @@
   document.getElementById('langRu').addEventListener('click', function(){ applyLang('ru'); });
   document.getElementById('langUz').addEventListener('click', function(){ applyLang('uz'); });
   document.getElementById('langEn').addEventListener('click', function(){ applyLang('en'); });
+  (function(){ var el = document.querySelector('[data-key="ex_trial"]'); if(el && dict.ex_trial) el.innerHTML = promoFill(dict.ex_trial.ru, 'ru'); })();
   try { var qLang = new URLSearchParams(location.search).get('lang'); if (qLang === 'uz' || qLang === 'en') applyLang(qLang); } catch (e) {}
 
   // ── ПОДКЛЮЧЕНИЕ БЭКЕНДА ────────────────────────────────────────────────
