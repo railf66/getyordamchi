@@ -658,6 +658,17 @@
   .vid-modal.open{display:flex;}
   .vid-modal video{width:100%;max-width:1100px;max-height:90vh;border-radius:var(--radius);background:#000;}
   .vid-modal .vid-close{position:absolute;top:12px;right:16px;font-size:2rem;line-height:1;color:#fff;background:none;border:0;cursor:pointer;}
+  /* REVIEWS SERVICE */
+  #reviews .rv-lede{max-width:62ch;color:var(--text-muted);margin:-24px 0 36px;}
+  #reviews .steps{margin-bottom:28px;}
+  .rv-fair{border:1px dashed var(--line);border-radius:var(--radius);padding:14px 18px;color:var(--text-muted);font-size:0.9rem;margin-bottom:28px;}
+  .price-grid.rv-3{grid-template-columns:repeat(3,1fr);}
+  @media (max-width:900px){.price-grid.rv-3{grid-template-columns:1fr;}}
+  .rv-foot{margin-top:22px;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;}
+  .rv-foot p{margin:0;color:var(--text-muted);font-size:0.9rem;}
+  .rv-btn{font-size:0.92rem;font-weight:600;text-decoration:none;color:var(--bg);background:var(--teal);border-radius:var(--radius);padding:11px 18px;}
+  .rv-btn:hover{opacity:.9;}
+  @media (max-width:960px){.nav-links a[href="#reviews"]{display:none;}}
 </style>
 <!-- Yandex.Metrika counter -->
 <script type="text/javascript">
@@ -683,6 +694,7 @@
         <a href="#how" data-key="nav_how">Как это работает</a>
         <a href="#who" data-key="nav_who">Кому подходит</a>
         <a href="#examples" data-key="nav_examples">Примеры</a>
+        <a href="#reviews" data-key="nav_reviews">Отзывы на картах</a>
         <a href="#pricing" data-key="nav_pricing">Тарифы</a>
         <a href="#contact" data-key="nav_contact">Написать</a>
       </div>
@@ -881,6 +893,39 @@
         <div class="opt" data-key="ex5_opt">150 000 – 500 000 сум в месяц, 3 уровня, без оплаты за настройку. Первые 2 недели в подарок: выберите районы и сразу получайте объявления.</div>
         <div class="try"><a href="https://t.me/makon_radar_bot" target="_blank" rel="noopener" data-key="ex_try_tg">Написать в Telegram</a></div>
       </div>
+      <div class="ex-card">
+        <div class="tag" data-key="ex8_tag">Отзывы</div>
+        <h3 data-key="ex8_h3">«Demo Dental» — сбор отзывов</h3>
+        <p data-key="ex8_p">Поставьте оценку как пациент: при 4–5 увидите ссылки на карты, при 1–3 напишите жалобу и посмотрите, что получит владелец клиники.</p>
+        <div class="try"><a href="https://t.me/demodental_otzyv_bot" target="_blank" rel="noopener" data-key="ex_try_tg">Написать в Telegram</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow" data-key="rv_eyebrow">Новая услуга · сбор отзывов</div>
+      <h2 data-key="rv_h2">Больше отзывов на Яндекс Картах, 2ГИС и Google</h2>
+    </div>
+    <p class="rv-lede" data-key="rv_lede">После визита бот в Telegram сам просит клиента оценить приём на узбекском или русском. Довольных ведёт оставить отзыв на картах, а о низкой оценке владелец узнаёт в ту же минуту и успевает всё исправить.</p>
+    <div class="steps">
+      <div class="step"><div class="n">01</div><h3 data-key="rv_s1_h3">Клиент подключается к боту</h3><p data-key="rv_s1_p">QR-код на ресепшене или в чеке. Если у вас уже есть бот для записи, подключаемся к нему.</p></div>
+      <div class="step"><div class="n">02</div><h3 data-key="rv_s2_h3">После визита бот просит оценку</h3><p data-key="rv_s2_p">Через 1–2 часа, на языке клиента. Администратор отмечает визит одной кнопкой.</p></div>
+      <div class="step"><div class="n">03</div><h3 data-key="rv_s3_h3">Отзыв на картах или сигнал вам</h3><p data-key="rv_s3_p">Довольный клиент получает прямые ссылки на отзыв. Жалобу ИИ коротко разбирает и сразу присылает владельцу с советом, что сделать.</p></div>
+    </div>
+    <div class="rv-fair" data-key="rv_fair">Ссылки на карты видят все клиенты, как требуют правила Google и 2ГИС. Никаких накруток, только настоящие клиенты.</div>
+    <div class="price-grid rv-3">
+      <div class="price-card"><div class="tag" data-key="rv_p1_tag">Старт</div><div class="amount" data-key="rv_p1_amount" data-html="1">249 000 <span class="unit">сум / мес</span></div><ul><li data-key="rv_p1_li1">1 филиал, узбекский и русский</li><li data-key="rv_p1_li2">Ссылки на Яндекс Карты, 2ГИС, Google</li><li data-key="rv_p1_li3">Мгновенные сигналы о низких оценках</li></ul></div>
+      <div class="price-card featured"><div class="tag" data-key="rv_p2_tag">Бизнес</div><div class="amount" data-key="rv_p2_amount" data-html="1">399 000 <span class="unit">сум / мес</span></div><ul><li data-key="rv_p2_li1">Всё из «Старта»</li><li data-key="rv_p2_li2">ИИ-разбор жалоб и черновики ответов</li><li data-key="rv_p2_li3">Оценки по каждому врачу или мастеру</li><li data-key="rv_p2_li4">Отчёт владельцу раз в неделю</li></ul></div>
+      <div class="price-card"><div class="tag" data-key="rv_p3_tag">Сеть</div><div class="amount" data-key="rv_p3_amount" data-html="1">договорная <span class="unit">от 2 филиалов</span></div><ul><li data-key="rv_p3_li1">Всё из «Бизнеса»</li><li data-key="rv_p3_li2">Ссылки и отчёты по каждому филиалу</li><li data-key="rv_p3_li3">Подключение к вашей CRM или боту записи</li></ul></div>
+    </div>
+    <div class="rv-foot">
+      <a class="rv-btn" href="https://t.me/demodental_otzyv_bot" target="_blank" rel="noopener" data-key="rv_try">Пройти демо в Telegram</a>
+      <p data-key="rv_terms">Подключение бесплатно, первый месяц бесплатно. SMS вместо Telegram оплачиваются отдельно.</p>
     </div>
   </div>
 </section>
@@ -1087,6 +1132,40 @@
     ex1_opt: { ru: "+ Голосовые сообщения и ответы голосом — в тарифе «Премиум»", uz: "+ Ovozli xabarlar va ovozli javoblar — «Premium» tarifida", en: "+ Voice messages and voice replies — on the Premium plan" },
     ex4_opt: { ru: "+ ИИ-звонок клиенту для подтверждения просмотра — в тарифе «Премиум»", uz: "+ Ko'rishni tasdiqlash uchun mijozga AI qo'ng'iroq — «Premium» tarifida", en: "+ AI phone call to confirm the viewing — on the Premium plan" },
     ex5_opt: { ru: "150 000 – 500 000 сум в месяц, 3 уровня, без оплаты за настройку. Первые 2 недели в подарок: выберите районы и сразу получайте объявления.", uz: "Oyiga 150 000 – 500 000 so'm, 3 daraja, sozlash uchun to'lovsiz. Dastlabki 2 hafta sovg'a: tumanlarni tanlang va e'lonlarni darhol oling.", en: "$12 – $42 / month, 3 levels, no setup fee. First 2 weeks free: pick your districts and start getting listings right away." },
+
+    // Reviews service
+    nav_reviews: { ru: "Отзывы на картах", uz: "Xaritada sharhlar", en: "Map reviews" },
+    rv_eyebrow: { ru: "Новая услуга · сбор отзывов", uz: "Yangi xizmat · sharh yig'ish", en: "New service · review collection" },
+    rv_h2: { ru: "Больше отзывов на Яндекс Картах, 2ГИС и Google", uz: "Yandex Maps, 2GIS va Google'da ko'proq sharhlar", en: "More reviews on Yandex Maps, 2GIS and Google" },
+    rv_lede: { ru: "После визита бот в Telegram сам просит клиента оценить приём на узбекском или русском. Довольных ведёт оставить отзыв на картах, а о низкой оценке владелец узнаёт в ту же минуту и успевает всё исправить.", uz: "Tashrifdan keyin Telegram'dagi bot mijozdan qabulni o'zbek yoki rus tilida baholashni o'zi so'raydi. Mamnun mijozlarni xaritada sharh qoldirishga yo'naltiradi, past baho haqida esa egasi shu daqiqada bilib oladi va vaziyatni tuzatishga ulguradi.", en: "After a visit, a Telegram bot asks the client to rate it in Uzbek or Russian. Happy clients are guided to leave a review on the maps, and the owner learns about a low rating within a minute and can fix things in time." },
+    rv_s1_h3: { ru: "Клиент подключается к боту", uz: "Mijoz botga ulanadi", en: "The client joins the bot" },
+    rv_s1_p: { ru: "QR-код на ресепшене или в чеке. Если у вас уже есть бот для записи, подключаемся к нему.", uz: "Qabulxonada yoki chekda QR-kod. Agar yozilish uchun botingiz bo'lsa, unga ulanamiz.", en: "A QR code at the front desk or on the receipt. If you already have a booking bot, we plug into it." },
+    rv_s2_h3: { ru: "После визита бот просит оценку", uz: "Tashrifdan keyin bot baho so'raydi", en: "After the visit, the bot asks for a rating" },
+    rv_s2_p: { ru: "Через 1–2 часа, на языке клиента. Администратор отмечает визит одной кнопкой.", uz: "1–2 soatdan keyin, mijozning tilida. Administrator tashrifni bitta tugma bilan belgilaydi.", en: "1–2 hours later, in the client's language. The admin marks the visit with one tap." },
+    rv_s3_h3: { ru: "Отзыв на картах или сигнал вам", uz: "Xaritada sharh yoki sizga xabar", en: "A map review, or an alert to you" },
+    rv_s3_p: { ru: "Довольный клиент получает прямые ссылки на отзыв. Жалобу ИИ коротко разбирает и сразу присылает владельцу с советом, что сделать.", uz: "Mamnun mijoz sharh uchun to'g'ridan-to'g'ri havolalarni oladi. Shikoyatni SI qisqacha tahlil qiladi va maslahat bilan darhol egasiga yuboradi.", en: "A happy client gets direct review links. AI sums up a complaint and sends it to the owner right away with a suggested next step." },
+    rv_fair: { ru: "Ссылки на карты видят все клиенты, как требуют правила Google и 2ГИС. Никаких накруток, только настоящие клиенты.", uz: "Xarita havolalarini barcha mijozlar ko'radi, Google va 2GIS qoidalariga ko'ra. Hech qanday soxta sharhlar yo'q, faqat haqiqiy mijozlar.", en: "Every client sees the map links, as Google and 2GIS rules require. No fake reviews, only real clients." },
+    rv_try: { ru: "Пройти демо в Telegram", uz: "Telegram'da demoni sinash", en: "Try the demo on Telegram" },
+    rv_p1_tag: { ru: "Старт", uz: "Start", en: "Start" },
+    rv_p1_amount: { ru: "249 000 <span class=\"unit\">сум / мес</span>", uz: "249 000 <span class=\"unit\">so'm / oy</span>", en: "249 000 <span class=\"unit\">UZS / mo</span>" },
+    rv_p1_li1: { ru: "1 филиал, узбекский и русский", uz: "1 filial, o'zbek va rus tillari", en: "1 location, Uzbek and Russian" },
+    rv_p1_li2: { ru: "Ссылки на Яндекс Карты, 2ГИС, Google", uz: "Yandex Maps, 2GIS, Google havolalari", en: "Links to Yandex Maps, 2GIS, Google" },
+    rv_p1_li3: { ru: "Мгновенные сигналы о низких оценках", uz: "Past baholar haqida tezkor xabar", en: "Instant low-rating alerts" },
+    rv_p2_tag: { ru: "Бизнес", uz: "Biznes", en: "Business" },
+    rv_p2_amount: { ru: "399 000 <span class=\"unit\">сум / мес</span>", uz: "399 000 <span class=\"unit\">so'm / oy</span>", en: "399 000 <span class=\"unit\">UZS / mo</span>" },
+    rv_p2_li1: { ru: "Всё из «Старта»", uz: "«Start»dagi hamma narsa", en: "Everything in Start" },
+    rv_p2_li2: { ru: "ИИ-разбор жалоб и черновики ответов", uz: "Shikoyatlarni SI tahlili va javob qoralamalari", en: "AI complaint summaries and reply drafts" },
+    rv_p2_li3: { ru: "Оценки по каждому врачу или мастеру", uz: "Har bir shifokor yoki usta bo'yicha baholar", en: "Ratings per doctor or specialist" },
+    rv_p2_li4: { ru: "Отчёт владельцу раз в неделю", uz: "Egasiga haftalik hisobot", en: "Weekly report to the owner" },
+    rv_p3_tag: { ru: "Сеть", uz: "Tarmoq", en: "Chain" },
+    rv_p3_amount: { ru: "договорная <span class=\"unit\">от 2 филиалов</span>", uz: "kelishilgan <span class=\"unit\">2 filialdan</span>", en: "by agreement <span class=\"unit\">2+ locations</span>" },
+    rv_p3_li1: { ru: "Всё из «Бизнеса»", uz: "«Biznes»dagi hamma narsa", en: "Everything in Business" },
+    rv_p3_li2: { ru: "Ссылки и отчёты по каждому филиалу", uz: "Har bir filial bo'yicha havola va hisobotlar", en: "Links and reports per location" },
+    rv_p3_li3: { ru: "Подключение к вашей CRM или боту записи", uz: "CRM yoki yozilish botingizga ulash", en: "Connection to your CRM or booking bot" },
+    rv_terms: { ru: "Подключение бесплатно, первый месяц бесплатно. SMS вместо Telegram оплачиваются отдельно.", uz: "Ulash bepul, birinchi oy bepul. Telegram o'rniga SMS alohida to'lanadi.", en: "Setup is free and the first month is free. SMS instead of Telegram is billed separately." },
+    ex8_tag: { ru: "Отзывы", uz: "Sharhlar", en: "Reviews" },
+    ex8_h3: { ru: "«Demo Dental» — сбор отзывов", uz: "«Demo Dental» — sharh yig'ish", en: "«Demo Dental» — review collection" },
+    ex8_p: { ru: "Поставьте оценку как пациент: при 4–5 увидите ссылки на карты, при 1–3 напишите жалобу и посмотрите, что получит владелец клиники.", uz: "Bemor sifatida baho qo'ying: 4–5 da xarita havolalarini ko'rasiz, 1–3 da shikoyat yozing va klinika egasi nima olishini ko'ring.", en: "Rate it as a patient: with 4–5 you get map links; with 1–3, write a complaint and see what the clinic owner receives." },
     pricing_h2: { ru: "От простого мини-приложения до ИИ-ассистента", uz: "Oddiy mini-ilovadan SI-yordamchigacha", en: "From a simple mini app to an AI assistant" },
     lvl1_tag: { ru: "Без ИИ", uz: "SIsiz", en: "No AI" },
     lvl1_h3: { ru: "Меню / Каталог", uz: "Menyu / Katalog", en: "Menu / Catalog" },
