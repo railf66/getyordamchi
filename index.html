@@ -245,6 +245,12 @@
     flex-wrap:wrap;
   }
   .meta-item{border-left:2px solid var(--teal);padding-left:14px;}
+  .hero-eyebrow{font-size:0.9rem;font-weight:600;color:var(--teal);margin-bottom:14px;}
+  .hero-cta{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px;}
+  .hero-btn{display:inline-flex;align-items:center;min-height:46px;font-size:1rem;font-weight:600;text-decoration:none;color:var(--bg);background:var(--teal);border:1.5px solid var(--teal);border-radius:var(--radius);padding:11px 22px;}
+  .hero-btn:hover{opacity:.9;}
+  .hero-btn2{color:var(--teal);background:transparent;}
+  .hero-fair{margin-top:16px;font-size:0.88rem;color:var(--text-muted);max-width:52ch;}
   .meta-item .num{font-family:'Fraunces',serif;font-size:1.4rem;color:var(--text);}
   .meta-item .lbl{font-size:0.85rem;color:var(--text-muted);margin-top:2px;}
 
@@ -710,22 +716,28 @@
 <div id="top" class="hero">
   <div class="wrap hero-grid">
     <div>
-      <h1 data-key="hero_h1" data-html="1">Клиент пишет ночью.<br>Отвечает бот.<br>Утром у вас готовая заявка.</h1>
-      <p class="lede" data-key="hero_lede">Пока вы спите, ИИ-секретарь отвечает клиентам в Telegram, Instagram и на сайте и собирает заявки. Утром остаётся только перезвонить.</p>
+      <div class="hero-eyebrow" data-key="hero_eyebrow">Для клиник, салонов, кафе и учебных центров Ташкента</div>
+      <h1 data-key="hero_h1" data-html="1">Больше отзывов на Яндекс Картах, 2ГИС и Google</h1>
+      <p class="lede" data-key="hero_lede">После визита бот в Telegram просит клиента оценить вас. Довольных ведёт оставить отзыв на картах, а о недовольном сразу пишет вам, чтобы вы успели всё исправить.</p>
       <div class="meta-row">
         <div class="meta-item">
-          <div class="num" data-key="meta1_num">24/7</div>
-          <div class="lbl" data-key="meta1_lbl">даже ночью и в праздники</div>
+          <div class="num" data-key="meta1_num">249 000 сум</div>
+          <div class="lbl" data-key="meta1_lbl">в месяц, тариф «Старт»</div>
         </div>
         <div class="meta-item">
-          <div class="num" data-key="meta2_num">~3 сек</div>
-          <div class="lbl" data-key="meta2_lbl">и клиент уже получил ответ</div>
+          <div class="num" data-key="meta2_num">0 сум</div>
+          <div class="lbl" data-key="meta2_lbl">за подключение</div>
         </div>
         <div class="meta-item">
-          <div class="num" data-key="meta3_num">2 недели</div>
-          <div class="lbl" data-key="meta3_lbl">полного доступа в подарок</div>
+          <div class="num" data-key="meta3_num">1 месяц</div>
+          <div class="lbl" data-key="meta3_lbl">бесплатно, без обязательств</div>
         </div>
       </div>
+      <div class="hero-cta">
+        <a class="hero-btn" href="https://t.me/Fattrail" target="_blank" rel="noopener" data-key="hero_cta1">Оставить заявку</a>
+        <a class="hero-btn hero-btn2" href="https://t.me/demodental_otzyv_bot" target="_blank" rel="noopener" data-key="hero_cta2">Попробовать демо в Telegram</a>
+      </div>
+      <p class="hero-fair" data-key="hero_fair">Без накруток: ссылки на карты получают только реальные клиенты. Чат-боты для заявок и записи ниже.</p>
     </div>
 
     <div class="chat-col">
@@ -1049,22 +1061,26 @@
     nav_pricing: { ru: "Тарифы", uz: "Narxlar", en: "Pricing" },
     nav_contact: { ru: "Написать", uz: "Yozish", en: "Contact" },
 
+    hero_eyebrow: { ru: "Для клиник, салонов, кафе и учебных центров Ташкента", uz: "Toshkentdagi klinikalar, salonlar, kafelar va o'quv markazlari uchun", en: "For clinics, salons, cafés and learning centers in Tashkent" },
     hero_h1: {
-      ru: "Клиент пишет ночью.<br>Отвечает бот.<br>Утром у вас готовая заявка.",
-      uz: "Mijoz kechasi yozadi.<br>Bot javob beradi.<br>Ertalab tayyor buyurtma qo'lingizda.",
-      en: "A customer messages at night.<br>The bot replies.<br>In the morning, you have a ready order."
+      ru: "Больше отзывов на Яндекс Картах, 2ГИС и Google",
+      uz: "Yandex Maps, 2GIS va Google'da ko'proq sharhlar",
+      en: "More reviews on Yandex Maps, 2GIS and Google"
     },
     hero_lede: {
-      ru: "Пока вы спите, ИИ-секретарь отвечает клиентам в Telegram, Instagram и на сайте и собирает заявки. Утром остаётся только перезвонить.",
-      uz: "Siz uxlayotganingizda sun'iy intellekt kotibi Telegram, Instagram va saytda mijozlarga javob beradi va arizalarni yig'adi. Ertalab faqat qo'ng'iroq qilish qoladi.",
-      en: "While you sleep, an AI secretary answers customers on Telegram, Instagram and your website and collects requests. In the morning, all that's left is to call them back."
+      ru: "После визита бот в Telegram просит клиента оценить вас. Довольных ведёт оставить отзыв на картах, а о недовольном сразу пишет вам, чтобы вы успели всё исправить.",
+      uz: "Tashrifdan keyin Telegram bot mijozdan sizni baholashni so'raydi. Mamnun mijozni xaritada sharh qoldirishga yo'naltiradi, norozi mijoz haqida esa darhol sizga yozadi, shunda hammasini tuzatishga ulgurasiz.",
+      en: "After a visit, a Telegram bot asks the customer to rate you. Happy customers are guided to leave a review on the maps, and you hear about an unhappy one right away, so you can fix it in time."
     },
-    meta1_num: { ru: "24/7", uz: "24/7", en: "24/7" },
-    meta1_lbl: { ru: "даже ночью и в праздники", uz: "hatto kechasi va bayramlarda", en: "even at night and on holidays" },
-    meta2_num: { ru: "~3 сек", uz: "~3 soniya", en: "~3 sec" },
-    meta2_lbl: { ru: "и клиент уже получил ответ", uz: "va mijoz allaqachon javob oldi", en: "and the customer has an answer" },
-    meta3_num: { ru: "2 недели", uz: "2 hafta", en: "2 weeks" },
-    meta3_lbl: { ru: "полного доступа в подарок", uz: "to'liq foydalanish sovg'a", en: "of full access, free" },
+    meta1_num: { ru: "249 000 сум", uz: "249 000 so'm", en: "249,000 sum" },
+    meta1_lbl: { ru: "в месяц, тариф «Старт»", uz: "oyiga, «Start» tarifi", en: "a month, Start plan" },
+    meta2_num: { ru: "0 сум", uz: "0 so'm", en: "0 sum" },
+    meta2_lbl: { ru: "за подключение", uz: "ulanish uchun", en: "to connect" },
+    meta3_num: { ru: "1 месяц", uz: "1 oy", en: "1 month" },
+    meta3_lbl: { ru: "бесплатно, без обязательств", uz: "bepul, majburiyatsiz", en: "free, no obligation" },
+    hero_cta1: { ru: "Оставить заявку", uz: "Ariza qoldirish", en: "Leave a request" },
+    hero_cta2: { ru: "Попробовать демо в Telegram", uz: "Demoni Telegram'da sinash", en: "Try the demo on Telegram" },
+    hero_fair: { ru: "Без накруток: ссылки на карты получают только реальные клиенты. Чат-боты для заявок и записи ниже.", uz: "Soxta sharhlarsiz: xarita havolalarini faqat haqiqiy mijozlar oladi. Ariza va yozilish uchun chat-botlar pastda.", en: "No fake reviews: only real customers get the map links. Chatbots for requests and bookings are below." },
 
     chat_who: { ru: "Малика — ИИ-секретарь", uz: "Malika — SI kotibasi", en: "Malika — AI secretary" },
     chat_sub: { ru: "задайте ей любой вопрос", uz: "unga istalgan savol bering", en: "ask her anything" },
