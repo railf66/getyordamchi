@@ -678,6 +678,13 @@
   #marketolog .steps{margin-bottom:28px;}
   .mk-trial .amount{color:var(--gold);}
   .rv-btn2{color:var(--teal);background:transparent;border:1px solid var(--teal);}
+  button.rv-btn{font:inherit;cursor:pointer;}
+  .mk-pay{max-width:440px;width:calc(100% - 32px);border:1px solid var(--teal);border-radius:16px;padding:28px 24px 24px;background:var(--bg,#0f1720);color:inherit;}
+  .mk-pay::backdrop{background:rgba(0,0,0,.6);}
+  .mk-pay h3{margin:0 0 12px;}
+  .mk-pay p{margin:0 0 12px;line-height:1.5;}
+  .mk-pay-to{font-weight:600;padding:10px 12px;border-radius:10px;border:1px dashed var(--gold);}
+  .mk-pay-x{position:absolute;top:8px;right:12px;background:none;border:0;color:inherit;font-size:28px;line-height:1;cursor:pointer;}
   @media (max-width:960px){.nav-links a[href="#reviews"]{display:none;}}
 </style>
 <!-- Yandex.Metrika counter -->
@@ -787,8 +794,16 @@
     </div>
     <div class="rv-foot">
       <a class="rv-btn" href="https://t.me/marketolog_yordamchi_bot" target="_blank" rel="noopener" data-key="mk_try">Попробовать бота в Telegram</a>
-      <a class="rv-btn rv-btn2" href="https://t.me/Fattrail" target="_blank" rel="noopener" data-key="mk_order">Подключить</a>
+      <button type="button" class="rv-btn rv-btn2" id="mkPayOpen" data-key="mk_order">Подключить</button>
     </div>
+    <dialog id="mkPay" class="mk-pay" aria-labelledby="mkPayTitle">
+      <button type="button" class="mk-pay-x" id="mkPayClose" aria-label="Закрыть">×</button>
+      <h3 id="mkPayTitle" data-key="mk_pay_h">Оплата ИИ-маркетолога</h3>
+      <p class="mk-pay-sum" data-key="mk_pay_sum">Первый месяц 49 000 сум, дальше 149 000 сум в месяц.</p>
+      <p class="mk-pay-to" data-key="mk_pay_to">Оплата самозанятому: Fattaxshin Rail, ИНН (СТИР) 470 991 479</p>
+      <p data-key="mk_pay_how">Откройте бота и нажмите «Оплатить»: он пришлёт номер карты. После оплаты отправьте боту скриншот чека, и доступ откроется сразу на 30 дней.</p>
+      <a class="rv-btn" href="https://t.me/marketolog_yordamchi_bot" target="_blank" rel="noopener" data-key="mk_pay_btn">Открыть бота и оплатить</a>
+    </dialog>
   </div>
 </section>
 
@@ -1214,6 +1229,11 @@
     mk_p2_li3: { ru: "Ответы на отзывы и тексты рассылок старым клиентам", uz: "Sharhlarga javoblar va eski mijozlarga xabarlar", en: "Review replies and win-back messages to past customers" },
     mk_try: { ru: "Попробовать бота в Telegram", uz: "Botni Telegram'da sinash", en: "Try the bot on Telegram" },
     mk_order: { ru: "Подключить", uz: "Ulash", en: "Get it" },
+    mk_pay_h: { ru: "Оплата ИИ-маркетолога", uz: "AI-marketolog uchun to‘lov", en: "Paying for the AI marketer" },
+    mk_pay_sum: { ru: "Первый месяц 49 000 сум, дальше 149 000 сум в месяц.", uz: "Birinchi oy 49 000 so‘m, keyin oyiga 149 000 so‘m.", en: "First month 49,000 UZS, then 149,000 UZS a month." },
+    mk_pay_to: { ru: "Оплата самозанятому: Fattaxshin Rail, ИНН (СТИР) 470 991 479", uz: "O‘zini o‘zi band qilgan shaxsga to‘lov: Fattaxshin Rail, STIR 470 991 479", en: "Payment to a self-employed individual: Fattaxshin Rail, TIN (STIR) 470 991 479" },
+    mk_pay_how: { ru: "Откройте бота и нажмите «Оплатить»: он пришлёт номер карты. После оплаты отправьте боту скриншот чека, и доступ откроется сразу на 30 дней.", uz: "Botni oching va «To‘lash» tugmasini bosing: u karta raqamini yuboradi. To‘lovdan so‘ng chek skrinshotini botga yuboring, kirish darhol 30 kunga ochiladi.", en: "Open the bot and tap “Pay”: it will send the card number. After paying, send the bot a screenshot of the receipt and access opens right away for 30 days." },
+    mk_pay_btn: { ru: "Открыть бота и оплатить", uz: "Botni ochib to‘lash", en: "Open the bot and pay" },
     rv_eyebrow: { ru: "Новая услуга · сбор отзывов", uz: "Yangi xizmat · sharh yig'ish", en: "New service · review collection" },
     rv_h2: { ru: "Больше отзывов на Яндекс Картах, 2ГИС и Google", uz: "Yandex Maps, 2GIS va Google'da ko'proq sharhlar", en: "More reviews on Yandex Maps, 2GIS and Google" },
     rv_lede: { ru: "После визита бот в Telegram сам просит клиента оценить приём на узбекском или русском. Довольных ведёт оставить отзыв на картах, а о низкой оценке владелец узнаёт в ту же минуту и успевает всё исправить.", uz: "Tashrifdan keyin Telegram'dagi bot mijozdan qabulni o'zbek yoki rus tilida baholashni o'zi so'raydi. Mamnun mijozlarni xaritada sharh qoldirishga yo'naltiradi, past baho haqida esa egasi shu daqiqada bilib oladi va vaziyatni tuzatishga ulguradi.", en: "After a visit, a Telegram bot asks the client to rate it in Uzbek or Russian. Happy clients are guided to leave a review on the maps, and the owner learns about a low rating within a minute and can fix things in time." },
@@ -1688,5 +1708,12 @@
 
 </script>
 <script src="/count.js" defer></script>
+<script>
+(function(){var d=document.getElementById('mkPay'),o=document.getElementById('mkPayOpen'),c=document.getElementById('mkPayClose');
+if(!d||!o)return;
+o.addEventListener('click',function(){if(d.showModal)d.showModal();else d.setAttribute('open','');});
+c.addEventListener('click',function(){d.close?d.close():d.removeAttribute('open');});
+d.addEventListener('click',function(e){if(e.target===d)d.close();});})();
+</script>
 </body>
 </html>
