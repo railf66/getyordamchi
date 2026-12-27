@@ -1566,6 +1566,11 @@
     addMsg(text, 'user');
     input.value = '';
     if(smart && smart.take(text)) return;
+    ask(text);
+  }
+
+  async function ask(text){
+    var smart = window.maliaSmart;
     sendBtn.disabled = true;
     var typingEl = showTyping();
 
@@ -1609,6 +1614,7 @@
   // Для malika.js: карты, Instagram, фото, роль администратора
   window.maliaChat = {
     addMsg: addMsg, history: history, body: body, input: input, sendBtn: sendBtn,
+    typing: showTyping, pass: ask,
     submit: function(t){ input.value = t; send(); },
     text: function(k){ return dict[k][currentLang] || dict[k].ru; }
   };
@@ -1822,7 +1828,7 @@
 })();
 
 </script>
-<script src="/malika.js?v=1" defer></script>
+<script src="/malika.js?v=2" defer></script>
 <script src="/count.js" defer></script>
 <script>
 (function(){var d=document.getElementById('mkPay'),o=document.getElementById('mkPayOpen'),c=document.getElementById('mkPayClose');
