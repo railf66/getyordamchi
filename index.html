@@ -190,9 +190,12 @@
     text-decoration:none;
   }
   .nav-right{display:flex;align-items:center;gap:28px;}
-  .nav-links{display:flex;gap:28px;font-size:0.92rem;color:var(--text-muted);}
+  .nav-links{display:flex;gap:18px;font-size:0.85rem;white-space:nowrap;color:var(--text-muted);}
   .nav-links a{text-decoration:none;transition:color .15s;}
   .nav-links a:hover{color:var(--teal);}
+  nav .wrap{max-width:1200px;}
+  @media (max-width:1140px){.nav-links a[href="#how"],.nav-links a[href="#marketolog"]{display:none;}}
+  @media (max-width:860px){.nav-links a[href="#who"],.nav-links a[href="#examples"]{display:none;}}
   @media (max-width:700px){.nav-links{display:none;}}
 
   .lang-switch{
@@ -685,6 +688,15 @@
   .mk-pay p{margin:0 0 12px;line-height:1.5;}
   .mk-pay-to{font-weight:600;padding:10px 12px;border-radius:10px;border:1px dashed var(--gold);}
   .mk-pay-x{position:absolute;top:8px;right:12px;background:none;border:0;color:inherit;font-size:28px;line-height:1;cursor:pointer;}
+  .gid-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;}
+  .gid-grid .section-head{margin-bottom:0;}
+  .gid-p{color:var(--text-muted);margin:16px 0 26px;max-width:52ch;}
+  .gid-btn a{display:inline-block;}
+  .gid-house{list-style:none;margin:0;padding:0;counter-reset:g;display:flex;flex-direction:column-reverse;border:8px solid #e6dfcf;border-bottom:0;}
+  .gid-house li{counter-increment:g;background:#0a4d8c;color:#fff;font-weight:600;padding:9px 16px;border-top:12px solid #fdfaf2;}
+  .gid-house li:nth-child(even){background:#0b7c8c;}
+  .gid-house li::before{content:counter(g) ". ";}
+  @media (max-width:860px){.gid-grid{grid-template-columns:1fr;gap:32px;}}
   @media (max-width:960px){.nav-links a[href="#reviews"]{display:none;}}
 </style>
 <!-- Yandex.Metrika counter -->
@@ -713,6 +725,7 @@
         <a href="#examples" data-key="nav_examples">Примеры</a>
         <a href="#reviews" data-key="nav_reviews">Отзывы на картах</a>
         <a href="#marketolog" data-key="nav_mk">ИИ-маркетолог</a>
+        <span data-key="nav_gid" data-html="1"><a href="/kak-otkryt-rieltorskoe-agentstvo/">Стать риэлтором</a></span>
         <a href="#pricing" data-key="nav_pricing">Тарифы</a>
         <a href="#contact" data-key="nav_contact">Написать</a>
       </div>
@@ -878,6 +891,22 @@
       </div>
     </div>
     <div class="niche-links" data-key="niche_links" data-html="1"><a href="/bot-dlya-kafe/"><span class="ni">☕</span>Бот для кафе<span class="na">→</span></a><a href="/bot-dlya-stomatologii/"><span class="ni">🦷</span>Бот для стоматологии<span class="na">→</span></a><a href="/bot-dlya-barbershopa/"><span class="ni">💈</span>Бот для барбершопа<span class="na">→</span></a><a href="/bot-dlya-rieltorov/"><span class="ni">🏠</span>Бот для риелторов<span class="na">→</span></a><a href="/bot-dlya-uchebnogo-centra/"><span class="ni">🎓</span>Бот для учебного центра<span class="na">→</span></a><a href="https://t.me/shifolab_demo_bot" target="_blank" rel="noopener"><span class="ni">🧪</span>Бот для лаборатории<span class="na">→</span></a></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<section id="gid">
+  <div class="wrap gid-grid">
+    <div>
+      <div class="section-head">
+        <div class="eyebrow" data-key="gid_eyebrow">Начинающим риэлторам</div>
+        <h2 data-key="gid_h2">Как открыть риэлторское агентство</h2>
+      </div>
+      <p class="gid-p" data-key="gid_p">Бесплатный гид: семь шагов от регистрации до первых клиентов, с учётом закона, который действует с 8 ноября 2026 года.</p>
+      <span class="gid-btn" data-key="gid_btn" data-html="1"><a class="rv-btn" href="/kak-otkryt-rieltorskoe-agentstvo/">Открыть гид</a></span>
+    </div>
+    <ol class="gid-house" data-key="gid_steps" data-html="1"><li>Выбрать путь</li><li>Регистрация и налоги</li><li>Сертификат и реестр</li><li>Договор и оплата</li><li>Найти объекты</li><li>Работать с клиентами</li><li>Заслужить доверие</li></ol>
   </div>
 </section>
 
@@ -1203,6 +1232,14 @@
     ex1_opt: { ru: "+ Голосовые сообщения и ответы голосом — в тарифе «Премиум»", uz: "+ Ovozli xabarlar va ovozli javoblar — «Premium» tarifida", en: "+ Voice messages and voice replies — on the Premium plan" },
     ex4_opt: { ru: "+ ИИ-звонок клиенту для подтверждения просмотра — в тарифе «Премиум»", uz: "+ Ko'rishni tasdiqlash uchun mijozga AI qo'ng'iroq — «Premium» tarifida", en: "+ AI phone call to confirm the viewing — on the Premium plan" },
     ex5_opt: { ru: "150 000 – 500 000 сум в месяц, 3 уровня, без оплаты за настройку. Первые 2 недели в подарок: выберите районы и сразу получайте объявления.", uz: "Oyiga 150 000 – 500 000 so'm, 3 daraja, sozlash uchun to'lovsiz. Dastlabki 2 hafta sovg'a: tumanlarni tanlang va e'lonlarni darhol oling.", en: "$12 – $42 / month, 3 levels, no setup fee. First 2 weeks free: pick your districts and start getting listings right away." },
+
+    // Гид для начинающих риэлторов
+    nav_gid: { ru: "<a href=\"/kak-otkryt-rieltorskoe-agentstvo/\">Стать риэлтором</a>", uz: "<a href=\"/uz/rieltorlik-agentligini-ochish/\">Rieltor bo'lish</a>", en: "<a href=\"/kak-otkryt-rieltorskoe-agentstvo/\">Become a realtor</a>" },
+    gid_eyebrow: { ru: "Начинающим риэлторам", uz: "Yangi rieltorlar uchun", en: "For new realtors" },
+    gid_h2: { ru: "Как открыть риэлторское агентство", uz: "Rieltorlik agentligini qanday ochish mumkin", en: "How to open a real estate agency" },
+    gid_p: { ru: "Бесплатный гид: семь шагов от регистрации до первых клиентов, с учётом закона, который действует с 8 ноября 2026 года.", uz: "Bepul qo'llanma: ro'yxatdan o'tishdan birinchi mijozlargacha yetti qadam, 2026-yil 8-noyabrdan amaldagi qonun hisobga olingan.", en: "A free guide in Russian and Uzbek: seven steps from registration to your first clients, based on the law in force since 8 November 2026." },
+    gid_btn: { ru: "<a class=\"rv-btn\" href=\"/kak-otkryt-rieltorskoe-agentstvo/\">Открыть гид</a>", uz: "<a class=\"rv-btn\" href=\"/uz/rieltorlik-agentligini-ochish/\">Qo'llanmani ochish</a>", en: "<a class=\"rv-btn\" href=\"/kak-otkryt-rieltorskoe-agentstvo/\">Open the guide</a>" },
+    gid_steps: { ru: "<li>Выбрать путь</li><li>Регистрация и налоги</li><li>Сертификат и реестр</li><li>Договор и оплата</li><li>Найти объекты</li><li>Работать с клиентами</li><li>Заслужить доверие</li>", uz: "<li>Yo'lni tanlash</li><li>Ro'yxat va soliqlar</li><li>Sertifikat va reyestr</li><li>Shartnoma va haq</li><li>Obyekt topish</li><li>Mijozlar bilan ishlash</li><li>Ishonch qozonish</li>", en: "<li>Choose your path</li><li>Registration and taxes</li><li>Certificate and register</li><li>Contract and payment</li><li>Find properties</li><li>Work with clients</li><li>Earn trust</li>" },
 
     // Reviews service
     nav_reviews: { ru: "Отзывы на картах", uz: "Xaritada sharhlar", en: "Map reviews" },
