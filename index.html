@@ -196,7 +196,16 @@
   nav .wrap{max-width:1200px;}
   @media (max-width:1140px){.nav-links a[href="#how"],.nav-links a[href="#marketolog"]{display:none;}}
   @media (max-width:860px){.nav-links a[href="#who"],.nav-links a[href="#examples"]{display:none;}}
-  @media (max-width:700px){.nav-links{display:none;}}
+  @media (max-width:700px){
+    .nav-links > a{display:none !important;}
+    .nav-right{gap:14px;}
+  }
+  @media (max-width:480px){
+    .nav-links{white-space:normal;font-size:0.8rem;line-height:1.25;}
+    .nav-links a{display:block;width:min-content;padding:8px 0;}
+    .nav-right{gap:12px;}
+  }
+  @media (max-width:340px){.nav-links{display:none;}}
 
   .lang-switch{
     display:flex;
