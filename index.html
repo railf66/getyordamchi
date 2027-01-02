@@ -238,6 +238,15 @@
     align-items:start;
   }
   @media (max-width:860px){.hero-grid{grid-template-columns:1fr;gap:40px;}}
+  /* телефон: заголовок, сразу под ним Малика, потом описание, цены и кнопки */
+  @media (max-width:860px){
+    .hero{padding:28px 0 64px;}
+    .hero-grid{gap:0;}
+    .hero-grid>div:first-child{display:contents;}
+    .hero-grid .chat-col{order:1;margin:22px 0 34px;}
+    .hero-grid .lede,.hero-grid .meta-row,.hero-grid .hero-cta,.hero-grid .hero-fair{order:2;}
+    .hero .hero-eyebrow{margin-bottom:10px;}
+  }
 
   .hero h1{
     font-size:clamp(2.1rem, 4.2vw, 3.1rem);
@@ -423,6 +432,8 @@
   /* лицо Малики, пока она отвечает (malika-face.js) */
   .orb-stage{transition:width .4s ease,height .4s ease;}
   .orb-face{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:0;}
+  .orb-pic{overflow:hidden;-webkit-mask-image:radial-gradient(closest-side,#000 74%,transparent 98%);mask-image:radial-gradient(closest-side,#000 74%,transparent 98%);}
+  .orb-pic img{position:absolute;width:116.8%;max-width:none;height:auto;left:-8.2%;top:-30%;}
   .chat-card.face .orb-stage,.chat-card.talk.face .orb-stage{width:200px;height:200px;}
   .chat-chips{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 10px 0;border-top:1px solid var(--line);}
   .chat-chips:empty{display:none;}
@@ -1771,8 +1782,10 @@
     },function(e){ report('decode failed '+(e&&e.message)+' bytes='+ab.byteLength); if(token===playToken) setState('listen'); }); }
 
   function report(m){ try{ fetch(VOICE_URL+'?a=clientlog',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({m:m+' ctx='+(actx?actx.state:'none')+' voice='+voiceOn})}); }catch(e){} }
+  window.malikaReport=report;
   window.maliaSay=function(text){
-    if(!text) return; if(!voiceOn){ report('voice is off'); return; }
+    if(!text) return; if(window.malikaFace)window.malikaFace.answer(text);
+    if(!voiceOn){ report('voice is off'); return; }
     stopPlayback(); var token=playToken; setState('think');
     var g=document.getElementById('chatInitial'), L=lang(), req;
     req=fetch(VOICE_URL+'?a=tts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text:text,lang:L})});
@@ -1840,7 +1853,7 @@
 
 </script>
 <script src="/malika.js?v=3" defer></script>
-<script src="/malika-face.js?v=1" defer></script>
+<script src="/malika-face.js?v=2" defer></script>
 <script src="/count.js" defer></script>
 <script>
 (function(){var d=document.getElementById('mkPay'),o=document.getElementById('mkPayOpen'),c=document.getElementById('mkPayClose');
