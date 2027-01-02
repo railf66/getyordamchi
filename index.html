@@ -1589,6 +1589,11 @@
     }
 
     try{
+      if(smart && smart.gate && !(await smart.gate(text))){
+        typingEl.remove();
+        sendBtn.disabled = false;
+        return;
+      }
       var res = await fetch(WEBHOOK_URL, {
         method: 'POST',
         headers: {'Content-Type': 'application/json'},
@@ -1834,7 +1839,7 @@
 })();
 
 </script>
-<script src="/malika.js?v=2" defer></script>
+<script src="/malika.js?v=3" defer></script>
 <script src="/malika-face.js?v=1" defer></script>
 <script src="/count.js" defer></script>
 <script>
